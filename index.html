@@ -64,17 +64,14 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
   <a href="https://www.threads.com/@backstage.desk">Threads</a>
 </footer>
 <p class="sig">공연 만드는 사람이 골라요 · 백데크</p>
+<script src="inv.js"></script>
 <script>
-// 초대권: open/close는 한국 시간. 게시하면 url을 게시물 주소로 바꾼다.
-const INV=[
- {t:'〈남탕하숙집〉',m:'극단 아루또 · 1.11~13 · 15팀',open:'2026-12-28T18:00:00+09:00',close:'2027-01-07T23:59:00+09:00',url:'https://www.instagram.com/backstage.desk/'},
- {t:'〈저기 역 너머〉 · 〈엄마와 아들〉',m:'1.9~10 · 8팀',open:'2027-01-05T18:00:00+09:00',close:'2027-01-07T23:59:00+09:00',url:'https://www.instagram.com/backstage.desk/'},
-];
-const now=Date.now(),el=document.getElementById('inv'),md=s=>{const d=new Date(new Date(s).getTime()+9*3600e3);return (d.getUTCMonth()+1)+'.'+d.getUTCDate()};
+const now=Date.now(),el=document.getElementById('inv');
 const openL=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close));
 const soon=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.open)-Date.parse(b.open)).slice(0,1);
 const row=(x,s)=>`<li class="inv"><a href="${x.url}"><div class="tx"><small>${s?md(x.open)+' 열려요':'초대권'}</small><strong>${x.t}</strong><span class="m">${x.m}</span></div><div class="d${s?' soon':''}">${s?'곧 열림':md(x.close)+'<br>마감'}</div></a></li>`;
 el.innerHTML=openL.map(x=>row(x,0)).join('')+(openL.length?'':soon.map(x=>row(x,1)).join(''))||'<li class="none">지금 열린 초대권이 없어요.<br>팔로우하면 새 초대권을 바로 알려 드려요.</li>';
+el.insertAdjacentHTML('beforeend','<li><a href="invites/"><div class="tx"><small>초대권 모아 보기</small><strong>응모 방법 · 곧 열릴 초대권</strong></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>');
 </script>
 </body>
 </html>
