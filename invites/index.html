@@ -85,8 +85,8 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 <script>
 const now=Date.now(),$=id=>document.getElementById(id);
 const card=(x,soon)=>`<section class="card${soon?' soon':''}"><div class="top"><div><small>${soon?md(x.open)+' 저녁 열려요':'신청 받는 중'}</small><h3>${x.t}</h3>${x.who?`<p class="who">${x.who}</p>`:''}</div><div class="d">${soon?'곧 열림':md(x.close)+'<br>마감'}</div></div><dl>${x.shows?`<dt>회차</dt><dd>${x.shows.join('<br>')}</dd>`:`<dt>공연</dt><dd>${x.m}</dd>`}${x.seats?`<dt>인원</dt><dd>${x.seats}</dd>`:''}<dt>마감</dt><dd>${md(x.close)} 밤 11:59</dd>${x.win?`<dt>발표</dt><dd>${x.win}</dd>`:''}</dl>${soon?'':`<a class="btn" href="${x.url}">신청하기 · 게시물 댓글로</a>`}</section>`;
-const o=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close));
-const s=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.open)-Date.parse(b.open));
+const o=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close));
+const s=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close)||Date.parse(a.open)-Date.parse(b.open));
 const p=INV.filter(x=>now>Date.parse(x.close)).sort((a,b)=>Date.parse(b.close)-Date.parse(a.close)).slice(0,5);
 $('open').innerHTML=o.map(x=>card(x,0)).join('')||'<p class="none">지금 신청 받는 초대권이 없어요.<br>팔로우하면 새 초대권을 바로 알려 드려요.</p>';
 s.length?$('soon').innerHTML=s.map(x=>card(x,1)).join(''):$('soonWrap').remove();

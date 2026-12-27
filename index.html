@@ -46,7 +46,7 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 <main>
 <h2>🎟️ 지금 열린 초대권</h2>
 <ul id="inv"></ul>
-<p class="note">응모는 인스타 게시물에서 ① @backstage.desk 팔로우 ② 댓글이에요</p>
+<p class="note">신청은 인스타 게시물 댓글로 받아요 · ① @backstage.desk 팔로우 ② 댓글</p>
 
 <h2>🎭 처음 가는 공연</h2>
 <ul>
@@ -67,7 +67,7 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 <script src="inv.js"></script>
 <script>
 const now=Date.now(),el=document.getElementById('inv');
-const openL=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close));
+const openL=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close));
 const soon=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.open)-Date.parse(b.open)).slice(0,1);
 const row=(x,s)=>`<li class="inv"><a href="${x.url}"><div class="tx"><small>${s?md(x.open)+' 열려요':'초대권'}</small><strong>${x.t}</strong><span class="m">${x.m}</span></div><div class="d${s?' soon':''}">${s?'곧 열림':md(x.close)+'<br>마감'}</div></a></li>`;
 el.innerHTML=openL.map(x=>row(x,0)).join('')+(openL.length?'':soon.map(x=>row(x,1)).join(''))||'<li class="none">지금 열린 초대권이 없어요.<br>팔로우하면 새 초대권을 바로 알려 드려요.</li>';
