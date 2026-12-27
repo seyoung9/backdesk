@@ -55,6 +55,8 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 .card .btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .guide{margin-top:16px;padding:14px 16px;border-radius:14px;background:#FFF3EC;font-size:14.5px;line-height:1.55}
 .guide b{display:block;margin-bottom:6px;color:var(--org);font-size:14px}
+.guide em.k{font-style:normal;font-weight:800;color:var(--org)}
+.steps em.k2{font-style:normal;font-weight:800;color:var(--gold)}
 .guide ol{list-style:none;display:grid;gap:5px}
 .guide li{display:flex;gap:8px}
 .guide i{flex:none;font-style:normal;font-weight:800;color:var(--org)}
@@ -78,9 +80,9 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 <div id="soonWrap"><h2>⏳ 곧 열려요</h2><div id="soon"></div></div>
 <h2>📝 신청 방법 · 댓글로 받아요</h2>
 <ol class="steps">
-  <li><b>1</b><p>@backstage.desk 팔로우</p></li>
-  <li><b>2</b><p>초대권 게시물에 갈 날짜를 댓글로<br>같이 갈 친구도 태그해 주세요</p></li>
-  <li><b>3</b><p>당첨되면 인스타 DM으로 연락드려요<br>DM 답이 정한 날까지 없으면 다음 분께 넘어가요</p></li>
+  <li><b>1</b><p>@backstage.desk <em class="k2">팔로우</em></p></li>
+  <li><b>2</b><p>초대권 게시물에 <em class="k2">갈 날짜</em>를 댓글로<br>같이 갈 <em class="k2">친구도 태그</em>해 주세요</p></li>
+  <li><b>3</b><p>당첨되면 <em class="k2">인스타 DM</em>으로 연락드려요<br>DM 답이 정한 날까지 없으면 다음 분께 넘어가요</p></li>
 </ol>
 <div id="pastWrap"><h2>지난 초대권</h2><p class="past" id="past"></p></div>
 </main>
@@ -92,7 +94,7 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 <script src="../inv.js"></script>
 <script>
 const now=Date.now(),$=id=>document.getElementById(id);
-const card=(x,soon)=>`<section class="card${soon?' soon':''}">${x.poster?`<a href="${x.url}"><img class="poster" src="../${x.poster}" alt="${x.t} 포스터" loading="lazy"></a>`:''}<div class="top"><div><small>${soon?md(x.open)+' 저녁 열려요':'신청 받는 중'}</small><h3>${x.t}</h3>${x.who?`<p class="who">${x.who}</p>`:''}</div><div class="d">${soon?'곧 열림':md(x.close)+'<br>마감'}</div></div><dl>${x.genre?`<dt>장르</dt><dd>${x.genre}</dd>`:''}${x.venue?`<dt>극장</dt><dd>${x.venue}${x.addr?`<br><span style="font-weight:500;color:#5b6270;font-size:13px">${x.addr}</span>`:''}</dd>`:''}${x.run?`<dt>러닝</dt><dd>${x.run}</dd>`:''}${x.credit?`<dt>만든 이</dt><dd>${x.credit}</dd>`:''}${x.shows?`<dt>회차</dt><dd>${x.shows.join('<br>')}</dd>`:`<dt>공연</dt><dd>${x.m}</dd>`}${x.seats?`<dt>인원</dt><dd>${x.seats}</dd>`:''}<dt>마감</dt><dd>${md(x.close)} 밤 11:59</dd>${x.win?`<dt>발표</dt><dd>${x.win}</dd>`:''}</dl>${`<div class="guide"><b>신청 안내 · 댓글로 받아요</b><ol><li><i>1</i><span>@backstage.desk 팔로우</span></li><li><i>2</i><span style="white-space:nowrap">댓글에 ${x.pick||'갈 날짜'} + 친구 1명 태그</span></li><li><i>3</i><span>${md(x.close)} 밤 11:59 마감${x.win?'<br>'+x.win.replace(' DM','')+' 당첨자께 DM':''}</span></li></ol><p class="w">팔로우한 분만 당첨돼요<br>${soon?"열리면 버튼이 켜지고, 누르면 인스타 게시물로 가요":"버튼을 누르면 인스타 게시물로 가요"}</p></div>${soon?`<span class="btn off">${md(x.open)} ${(h=>(h<12?"오전 ":h<17?"오후 ":"저녁 ")+(h%12||12))(new Date(Date.parse(x.open)+9*3600e3).getUTCHours())}시부터 신청</span>`:`<a class="btn" href="${x.url}">신청하기</a>`}`}</section>`;
+const card=(x,soon)=>`<section class="card${soon?' soon':''}">${x.poster?`<a href="${x.url}"><img class="poster" src="../${x.poster}" alt="${x.t} 포스터" loading="lazy"></a>`:''}<div class="top"><div><small>${soon?md(x.open)+' 저녁 열려요':'신청 받는 중'}</small><h3>${x.t}</h3>${x.who?`<p class="who">${x.who}</p>`:''}</div><div class="d">${soon?'곧 열림':md(x.close)+'<br>마감'}</div></div><dl>${x.genre?`<dt>장르</dt><dd>${x.genre}</dd>`:''}${x.venue?`<dt>극장</dt><dd>${x.venue}${x.addr?`<br><span style="font-weight:500;color:#5b6270;font-size:13px">${x.addr}</span>`:''}</dd>`:''}${x.run?`<dt>러닝</dt><dd>${x.run}</dd>`:''}${x.credit?`<dt>만든 이</dt><dd>${x.credit}</dd>`:''}${x.shows?`<dt>회차</dt><dd>${x.shows.join('<br>')}</dd>`:`<dt>공연</dt><dd>${x.m}</dd>`}${x.seats?`<dt>인원</dt><dd>${x.seats}</dd>`:''}<dt>마감</dt><dd>${md(x.close)} 밤 11:59</dd>${x.win?`<dt>발표</dt><dd>${x.win}</dd>`:''}</dl>${`<div class="guide"><b>신청 안내 · 댓글로 받아요</b><ol><li><i>1</i><span>@backstage.desk <em class="k">팔로우</em></span></li><li><i>2</i><span style="white-space:nowrap">댓글에 <em class="k">${x.pick||'갈 날짜'}</em> + <em class="k">친구 1명 태그</em></span></li><li><i>3</i><span><em class="k">${md(x.close)} 밤 11:59 마감</em>${x.win?'<br>'+x.win.replace(' DM','')+' 당첨자께 DM':''}</span></li></ol><p class="w">팔로우한 분만 당첨돼요<br>${soon?"열리면 버튼이 켜지고, 누르면 인스타 게시물로 가요":"버튼을 누르면 인스타 게시물로 가요"}</p></div>${soon?`<span class="btn off">${md(x.open)} ${(h=>(h<12?"오전 ":h<17?"오후 ":"저녁 ")+(h%12||12))(new Date(Date.parse(x.open)+9*3600e3).getUTCHours())}시부터 신청</span>`:`<a class="btn" href="${x.url}">신청하기</a>`}`}</section>`;
 const o=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close));
 const s=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close)||Date.parse(a.open)-Date.parse(b.open));
 const p=INV.filter(x=>now>Date.parse(x.close)).sort((a,b)=>Date.parse(b.close)-Date.parse(a.close)).slice(0,5);
