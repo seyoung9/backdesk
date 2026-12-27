@@ -70,7 +70,7 @@ footer a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;
 const now=Date.now(),el=document.getElementById('inv');
 const openL=INV.filter(x=>now>=Date.parse(x.open)&&now<=Date.parse(x.close)).sort((a,b)=>Date.parse(a.close)-Date.parse(b.close));
 const soon=INV.filter(x=>now<Date.parse(x.open)).sort((a,b)=>Date.parse(a.open)-Date.parse(b.open)).slice(0,1);
-const row=(x,s)=>`<li class="inv"><a href="${x.url}">${x.poster?`<img class="th" src="${x.poster}" alt="">`:''}<div class="tx"><small>${s?md(x.open)+' 열려요':'초대권'}</small><strong>${x.t}</strong><span class="m">${x.m}</span></div><div class="d${s?' soon':''}">${s?'곧 열림':md(x.close)+'<br>마감'}</div></a></li>`;
+const row=(x,s)=>`<li class="inv"><a href="invites/">${x.poster?`<img class="th" src="${x.poster}" alt="">`:''}<div class="tx"><small>${s?md(x.open)+' 열려요':'초대권'}</small><strong>${x.t}</strong><span class="m">${x.m}</span></div><div class="d${s?' soon':''}">${s?'곧 열림':md(x.close)+'<br>마감'}</div></a></li>`;
 el.innerHTML=openL.map(x=>row(x,0)).join('')+(openL.length?'':soon.map(x=>row(x,1)).join(''))||'<li class="none">지금 열린 초대권이 없어요.<br>팔로우하면 새 초대권을 바로 알려 드려요.</li>';
 el.insertAdjacentHTML('beforeend','<li><a href="invites/"><div class="tx"><small>초대권 모아 보기</small><strong>신청 방법 · 곧 열릴 초대권</strong></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>');
 </script>
