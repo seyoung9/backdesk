@@ -6,7 +6,7 @@ window.INV=[
   poster:'img/namtang.jpg',genre:'연극 · 코믹 로맨스',venue:'샤봉디씨어터',addr:'서울 종로구 창경궁로34길 24-6 지하 1층',run:'약 100분',credit:'작·연출 고석기 · 원작 〈어쩌다 보니〉',
   shows:['1.11(월) 16:30','1.12(화) 16:30','1.13(수) 16:30'],pick:'날짜(11·12·13)',seats:'회차마다 5팀, 팀당 2매',
   open:'2026-12-28T18:00:00+09:00',close:'2027-01-07T23:59:00+09:00',win:'1.8(금) 오전 DM',
-  url:'https://www.instagram.com/backstage.desk/'},
+  url:'https://www.instagram.com/p/DhfJb6nIEiH/'},
  {t:'〈저기 역 너머〉 · 〈엄마와 아들〉',who:'',m:'1.9~10 · 8팀',
   open:'2027-01-05T18:00:00+09:00',close:'2027-01-07T23:59:00+09:00',
   url:'https://www.instagram.com/backstage.desk/'},
